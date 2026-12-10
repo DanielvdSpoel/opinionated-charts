@@ -49,6 +49,16 @@ env: {}
 envFromSecret: []
   # - name: my-app-secrets
 
+# Restart on secret change (Stakater Reloader, opt-in on the cluster). Env vars
+# are read only at pod start, so when one of these Secrets changes (e.g. ESO
+# picks up a rotated password from OpenBao) Reloader rolls the Deployment.
+# Renders `secret.reloader.stakater.com/reload` on the Deployment; nothing is
+# rendered when the list is empty. Harmless where Reloader isn't installed.
+reloader:
+  enabled: true
+  # Secrets to watch. Empty = every Secret in `envFromSecret`.
+  secrets: []
+
 # Existing ConfigMaps in the same namespace, mounted via envFrom in addition to
 # the chart's own ConfigMap.
 envFromConfigMap: []

@@ -67,6 +67,7 @@ you'll touch most:
 - `port` — container port (nginx-unprivileged 8080, uvicorn 8000); probes and
   the Service target it automatically.
 - `env` / `envFromSecret` — non-secret config (ConfigMap) and existing Secrets.
+- `reloader.enabled` (default `true`) / `reloader.secrets` — annotates the Deployment so Stakater Reloader restarts it when a Secret changes; defaults to the `envFromSecret` names.
 - `containerSecurityContext.readOnlyRootFilesystem` + `extraVolumes` — flip on
   for static nginx and mount its tmp dirs.
 - `ingress.hosts` / `ingress.redirectWwwToNonWww`.
