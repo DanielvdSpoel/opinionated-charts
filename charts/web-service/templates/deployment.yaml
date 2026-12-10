@@ -6,6 +6,17 @@ metadata:
   labels:
     {{- include "web-service.labels" . | nindent 4 }}
     app.kubernetes.io/component: web
+  {{- $reloadSecrets := .Values.reloader.secrets | default (list) }}
+  {{- if not $reloadSecrets }}
+  {{- range .Values.envFromSecret }}
+  {{- $reloadSecrets = append $reloadSecrets .name }}
+  {{- end }}
+  {{- end }}
+  {{- if and .Values.reloader.enabled $reloadSecrets }}
+  annotations:
+    # Stakater Reloader rolls the pods when one of these Secrets changes.
+    secret.reloader.stakater.com/reload: {{ join "," $reloadSecrets | quote }}
+  {{- end }}
 spec:
   revisionHistoryLimit: {{ .Values.revisionHistoryLimit }}
   {{- if not .Values.hpa.enabled }}
